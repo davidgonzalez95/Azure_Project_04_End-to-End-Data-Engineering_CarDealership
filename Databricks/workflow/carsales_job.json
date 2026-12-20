@@ -1,0 +1,28 @@
+{
+  "name": "carsales_silver_gold",
+  "description": "Silver, four dimensions in parallel, then the fact table. Triggered by ADF after each incremental load.",
+  "max_concurrent_runs": 1,
+  "parameters": [
+    {"name": "catalog", "default": "cars_catalog"},
+    {"name": "storage_account", "default": "<storage-account>"}
+  ],
+  "git_source": {
+    "git_url": "https://github.com/davidgonzalez95/Azure_Project_04_End-to-End-Data-Engineering_CarDealership",
+    "git_provider": "gitHub",
+    "git_branch": "main"
+  },
+  "tasks": [
+    {"task_key": "silver", "notebook_task": {"notebook_path": "Databricks/01_Silver_Transformation", "source": "GIT"}},
+    {"task_key": "dim_branch", "depends_on": [{"task_key": "silver"}],
+     "notebook_task": {"notebook_path": "Databricks/02_Gold_Dimension", "source": "GIT", "base_parameters": {"dimension": "branch"}}},
+    {"task_key": "dim_dealer", "depends_on": [{"task_key": "silver"}],
+     "notebook_task": {"notebook_path": "Databricks/02_Gold_Dimension", "source": "GIT", "base_parameters": {"dimension": "dealer"}}},
+    {"task_key": "dim_model", "depends_on": [{"task_key": "silver"}],
+     "notebook_task": {"notebook_path": "Databricks/02_Gold_Dimension", "source": "GIT", "base_parameters": {"dimension": "model"}}},
+    {"task_key": "dim_date", "depends_on": [{"task_key": "silver"}],
+     "notebook_task": {"notebook_path": "Databricks/02_Gold_Dimension", "source": "GIT", "base_parameters": {"dimension": "date"}}},
+    {"task_key": "fact_sales",
+     "depends_on": [{"task_key": "dim_branch"}, {"task_key": "dim_dealer"}, {"task_key": "dim_model"}, {"task_key": "dim_date"}],
+     "notebook_task": {"notebook_path": "Databricks/03_Gold_Fact_Sales", "source": "GIT"}}
+  ]
+}

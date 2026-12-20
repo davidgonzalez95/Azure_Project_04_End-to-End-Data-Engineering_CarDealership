@@ -1,0 +1,30 @@
+{
+    "name": "ds_bronze",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "ls_datalake",
+            "type": "LinkedServiceReference"
+        },
+        "parameters": {
+            "file_name": {
+                "type": "string"
+            }
+        },
+        "annotations": [],
+        "type": "Parquet",
+        "schema": [],
+        "typeProperties": {
+            "location": {
+                "type": "AzureBlobFSLocation",
+                "fileName": {
+                    "value": "@dataset().file_name",
+                    "type": "Expression"
+                },
+                "folderPath": "rawdata",
+                "fileSystem": "bronze"
+            },
+            "compressionCodec": "snappy"
+        }
+    },
+    "type": "Microsoft.DataFactory/factories/datasets"
+}
