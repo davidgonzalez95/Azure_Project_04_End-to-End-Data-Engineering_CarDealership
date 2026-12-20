@@ -37,18 +37,7 @@ transformation logic that is unit-tested outside Databricks.</p>
 
 ## Data Architecture
 
-```mermaid
-flowchart LR
-    GH[(GitHub CSV<br/>SalesData / IncrementalSales)] -->|PL_Source_Prep| SQL[(Azure SQL<br/>source_cars_data)]
-    SQL -->|PL_Incremental_Ingestion<br/>Date_ID > watermark| BR[bronze/rawdata<br/>Parquet]
-    BR --> SI[silver.sales<br/>Delta]
-    SI --> D1[gold.dim_branch]
-    SI --> D2[gold.dim_dealer]
-    SI --> D3[gold.dim_model]
-    SI --> D4[gold.dim_date]
-    D1 & D2 & D3 & D4 --> F[gold.fact_sales]
-    F --> PBI[Power BI]
-```
+<img src="Pictures/Architecture_Project_04.png" alt="image" width="550" height="auto">
 
 <p align="justify">The project follows the <b>Medallion Architecture</b>: bronze keeps each incremental extract
 as it came from the source, silver holds clean and enriched rows, and gold holds the star schema.</p>
@@ -69,6 +58,7 @@ Databricks/
 tests/                      pytest suite for lib/transformations.py
 PowerBI/README.md           model and DAX measures
 Data/                       SalesData.csv (initial load), IncrementalSales.csv (new sales)
+Pictures/                   architecture diagram
 ```
 
 Notebooks are stored in Databricks **source format** (`.py`): they import as notebooks in a Databricks Git
@@ -113,10 +103,11 @@ stopped so nothing runs until you start it.
 The job [`workflow/carsales_job.json`](Databricks/workflow/carsales_job.json) reads the notebooks straight from
 this repository:
 
-```mermaid
-flowchart LR
-    S[silver] --> B[dim_branch] & D[dim_dealer] & M[dim_model] & T[dim_date] --> F[fact_sales]
-```
+| Order | Task | Notebook |
+|---|---|---|
+| 1 | `silver` | `01_Silver_Transformation` |
+| 2 | `dim_branch`, `dim_dealer`, `dim_model`, `dim_date` (in parallel) | `02_Gold_Dimension` with a parameter |
+| 3 | `fact_sales` | `03_Gold_Fact_Sales` |
 
 ### Silver: `01_Silver_Transformation`
 
