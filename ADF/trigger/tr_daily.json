@@ -1,0 +1,33 @@
+{
+    "name": "tr_daily",
+    "properties": {
+        "annotations": [],
+        "runtimeState": "Stopped",
+        "pipelines": [
+            {
+                "pipelineReference": {
+                    "referenceName": "PL_Incremental_Ingestion",
+                    "type": "PipelineReference"
+                }
+            }
+        ],
+        "type": "ScheduleTrigger",
+        "typeProperties": {
+            "recurrence": {
+                "frequency": "Day",
+                "interval": 1,
+                "startTime": "2026-01-01T06:00:00",
+                "timeZone": "Romance Standard Time",
+                "schedule": {
+                    "hours": [
+                        6
+                    ],
+                    "minutes": [
+                        0
+                    ]
+                }
+            }
+        }
+    },
+    "type": "Microsoft.DataFactory/factories/triggers"
+}

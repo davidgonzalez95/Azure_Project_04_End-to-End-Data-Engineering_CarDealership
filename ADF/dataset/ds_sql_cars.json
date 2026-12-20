@@ -1,0 +1,17 @@
+{
+    "name": "ds_sql_cars",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "ls_sqldb",
+            "type": "LinkedServiceReference"
+        },
+        "annotations": [],
+        "type": "AzureSqlTable",
+        "schema": [],
+        "typeProperties": {
+            "schema": "dbo",
+            "table": "source_cars_data"
+        }
+    },
+    "type": "Microsoft.DataFactory/factories/datasets"
+}

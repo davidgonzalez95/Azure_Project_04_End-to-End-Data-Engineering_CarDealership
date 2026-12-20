@@ -1,0 +1,11 @@
+{
+    "name": "ls_keyvault",
+    "properties": {
+        "annotations": [],
+        "type": "AzureKeyVault",
+        "typeProperties": {
+            "baseUrl": "https://<key-vault-name>.vault.azure.net/"
+        }
+    },
+    "type": "Microsoft.DataFactory/factories/linkedservices"
+}
